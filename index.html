@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Busca de CEP</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 600px; margin: 40px auto; padding: 0 16px; }
+        h1, h2 { color: #254d78; }
+        input, button { padding: 6px; }
+    </style>
+</head>
+<body>
+    <h1>Busca de CEP</h1>
+    <form action="{{ url_for('buscarcep') }}" method="get">
+        <label for="cep">Digite o CEP:</label>
+        <input type="text" id="cep" name="cep" value="{{ cep|default('') }}" placeholder="00000-000" required>
+        <button type="submit">Buscar</button>
+    </form>
+
+    {% if erro %}
+        <p>{{ erro }}</p>
+    {% endif %}
+
+    {% if endereco %}
+        <h2>Endereço</h2>
+        <p>CEP: {{ endereco.cep }}</p>
+        <p>Rua: {{ endereco.logradouro or 'Não informado' }}</p>
+        <p>Complemento: {{ endereco.complemento or 'Não informado' }}</p>
+        <p>Bairro: {{ endereco.bairro or 'Não informado' }}</p>
+        <p>Cidade: {{ endereco.localidade }}</p>
+        <p>Estado: {{ endereco.uf }}</p>
+    {% endif %}
+</body>
+</html>
